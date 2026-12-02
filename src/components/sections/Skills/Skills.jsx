@@ -1,5 +1,5 @@
-import { gruposDeHabilidades, competencias } from '../../../data/habilidades';
-import { projetos } from '../../../data/projetos';
+import { useMemo } from 'react';
+import { useConteudo, useLanguage } from '../../../hooks/useLanguage';
 import Section from '../../ui/Section/Section';
 import Reveal from '../../ui/Reveal/Reveal';
 import styles from './Skills.module.css';
@@ -8,14 +8,14 @@ import styles from './Skills.module.css';
  * Conta em quantos projetos cada tecnologia aparece.
  * Assim a seção de habilidades é "comprovada" pelos próprios projetos.
  */
-const usoPorTecnologia = projetos.reduce((mapa, projeto) => {
-  projeto.tecnologias.forEach((tec) => mapa.set(tec, (mapa.get(tec) ?? 0) + 1));
-  return mapa;
-}, new Map());
+function contarUso(projetos) {
+  return projetos.reduce((mapa, projeto) => {
+    projeto.tecnologias.forEach((tec) => mapa.set(tec, (mapa.get(tec) ?? 0) + 1));
+    return mapa;
+  }, new Map());
+}
 
-const totalProjetos = projetos.length;
-
-function SkillGroup({ grupo, atraso }) {
+function SkillGroup({ grupo, atraso, usoPorTecnologia, totalProjetos, t }) {
   return (
     <Reveal as="article" atraso={atraso} className={styles.grupo}>
       <h3 className={styles.grupoTitulo}>{grupo.titulo}</h3>
@@ -30,14 +30,14 @@ function SkillGroup({ grupo, atraso }) {
               {uso > 0 && (
                 <span
                   className={styles.uso}
-                  title={`Usado em ${uso} de ${totalProjetos} projetos`}
+                  title={t.habilidades.usadoEm(uso, totalProjetos)}
                 >
                   <span
                     className={styles.barra}
                     style={{ '--proporcao': uso / totalProjetos }}
                     aria-hidden="true"
                   />
-                  {uso} {uso === 1 ? 'projeto' : 'projetos'}
+                  {uso} {t.habilidades.projetos(uso)}
                 </span>
               )}
             </li>
@@ -49,24 +49,35 @@ function SkillGroup({ grupo, atraso }) {
 }
 
 export default function Skills() {
+  const { t } = useLanguage();
+  const { projetos, gruposDeHabilidades, competencias } = useConteudo();
+  const usoPorTecnologia = useMemo(() => contarUso(projetos), [projetos]);
+
   return (
     <Section
       id="habilidades"
       numero="03"
-      rotulo="Habilidades"
-      titulo="O que eu sei fazer — e onde já usei."
-      descricao="Tecnologias organizadas por área. O indicador mostra em quantos projetos deste portfólio cada uma foi aplicada."
+      rotulo={t.habilidades.rotulo}
+      titulo={t.habilidades.titulo}
+      descricao={t.habilidades.descricao}
     >
       <div className={styles.grade}>
         {gruposDeHabilidades.map((grupo, i) => (
-          <SkillGroup key={grupo.id} grupo={grupo} atraso={(i % 2) * 90} />
+          <SkillGroup
+            key={grupo.id}
+            grupo={grupo}
+            atraso={(i % 2) * 90}
+            usoPorTecnologia={usoPorTecnologia}
+            totalProjetos={projetos.length}
+            t={t}
+          />
         ))}
       </div>
 
-      <h3 className={styles.subtitulo}>Competências</h3>
+      <h3 className={styles.subtitulo}>{t.habilidades.competencias}</h3>
       <ul className={styles.competencias}>
         {competencias.map(({ titulo, texto }, i) => (
-          <Reveal as="li" key={titulo} atraso={i * 80} className={styles.competencia}>
+          <Reveal as="li" key={i} atraso={i * 80} className={styles.competencia}>
             <span className={styles.competenciaNumero}>{String(i + 1).padStart(2, '0')}</span>
             <h4>{titulo}</h4>
             <p>{texto}</p>

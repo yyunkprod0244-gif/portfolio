@@ -1,5 +1,4 @@
-import { perfil } from '../../../data/perfil';
-import { projetos } from '../../../data/projetos';
+import { useConteudo, useLanguage } from '../../../hooks/useLanguage';
 import Section from '../../ui/Section/Section';
 import Reveal from '../../ui/Reveal/Reveal';
 import Avatar from '../../ui/Avatar/Avatar';
@@ -7,12 +6,13 @@ import Icon from '../../ui/Icon/Icon';
 import styles from './About.module.css';
 
 // Números calculados a partir dos dados — nunca ficam desatualizados
-const totalTecnologias = new Set(projetos.flatMap((p) => p.tecnologias)).size;
-const NUMEROS = [
-  { valor: projetos.length, rotulo: 'projetos no portfólio' },
-  { valor: totalTecnologias, rotulo: 'tecnologias aplicadas' },
-  { valor: new Set(projetos.map((p) => p.categoria)).size, rotulo: 'áreas de atuação' },
-];
+function calcularNumeros(projetos) {
+  return [
+    projetos.length,
+    new Set(projetos.flatMap((p) => p.tecnologias)).size,
+    new Set(projetos.map((p) => p.categoria)).size,
+  ];
+}
 
 /** Monta a lista de contatos ignorando os que não foram preenchidos em perfil.js. */
 function linksDeContato({ email, github, linkedin, instagram, beatstars }) {
@@ -26,14 +26,17 @@ function linksDeContato({ email, github, linkedin, instagram, beatstars }) {
 }
 
 export default function About() {
+  const { t } = useLanguage();
+  const { perfil, projetos } = useConteudo();
   const contatos = linksDeContato(perfil.contato);
+  const numeros = calcularNumeros(projetos).map((valor, i) => ({ valor, rotulo: t.sobre.numeros[i] }));
 
   return (
     <Section
       id="sobre"
       numero="01"
-      rotulo="Sobre mim"
-      titulo="Do HTML puro ao back-end."
+      rotulo={t.sobre.rotulo}
+      titulo={t.sobre.titulo}
     >
       <div className={styles.grade}>
         <Reveal as="aside" className={styles.cartao}>
@@ -70,8 +73,8 @@ export default function About() {
           ))}
 
           <dl className={styles.numeros}>
-            {NUMEROS.map(({ valor, rotulo }, i) => (
-              <Reveal key={rotulo} atraso={200 + i * 80} className={styles.numero}>
+            {numeros.map(({ valor, rotulo }, i) => (
+              <Reveal key={i} atraso={200 + i * 80} className={styles.numero}>
                 <dt className="sr-only">{rotulo}</dt>
                 <dd className={`texto-degrade ${styles.valor}`}>{valor}</dd>
                 <dd className={styles.rotulo} aria-hidden="true">
@@ -84,29 +87,29 @@ export default function About() {
           <div className={styles.blocos}>
             <Reveal as="section" atraso={120} className={styles.bloco} aria-labelledby="formacao-titulo">
               <h3 id="formacao-titulo" className={styles.blocoTitulo}>
-                <Icon nome="livro" tamanho={18} /> Formação
+                <Icon nome="livro" tamanho={18} /> {t.sobre.formacao}
               </h3>
               <p className={styles.instituicao}>{perfil.instituicao}</p>
               <ul className={styles.cursos}>
-                {perfil.formacao.map(({ curso, detalhe, status }) => (
-                  <li key={curso}>
+                {perfil.formacao.map(({ id, curso, detalhe, status }) => (
+                  <li key={id}>
                     <div>
                       <strong>{curso}</strong>
                       {detalhe && <span className={styles.cursoDetalhe}>{detalhe}</span>}
                     </div>
                     <span className={status === 'concluido' ? styles.concluido : styles.cursando}>
-                      {status === 'concluido' ? 'Concluído' : 'Cursando'}
+                      {status === 'concluido' ? t.sobre.concluido : t.sobre.cursando}
                     </span>
                   </li>
                 ))}
               </ul>
 
               <h3 className={`${styles.blocoTitulo} ${styles.subBloco}`}>
-                <Icon nome="idioma" tamanho={18} /> Idiomas
+                <Icon nome="idioma" tamanho={18} /> {t.sobre.idiomas}
               </h3>
               <ul className={styles.cursos}>
-                {perfil.idiomas.map(({ idioma, nivel, detalhe }) => (
-                  <li key={idioma}>
+                {perfil.idiomas.map(({ id, idioma, nivel, detalhe }) => (
+                  <li key={id}>
                     <div>
                       <strong>{idioma}</strong>
                       {detalhe && <span className={styles.cursoDetalhe}>{detalhe}</span>}
@@ -119,11 +122,11 @@ export default function About() {
 
             <Reveal as="section" atraso={200} className={styles.bloco} aria-labelledby="hobbies-titulo">
               <h3 id="hobbies-titulo" className={styles.blocoTitulo}>
-                Fora do código
+                {t.sobre.foraDoCodigo}
               </h3>
               <ul className={styles.hobbies}>
                 {perfil.hobbies.map(({ icone, titulo, texto, link }) => (
-                  <li key={titulo}>
+                  <li key={icone}>
                     <span className={styles.hobbyIcone}>
                       <Icon nome={icone} tamanho={20} />
                     </span>

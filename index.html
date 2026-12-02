@@ -25,6 +25,14 @@
       } catch (e) {
         document.documentElement.dataset.tema = 'escuro';
       }
+      // Idioma: o salvo pelo visitante ou, na primeira visita, o do navegador
+      try {
+        var l = localStorage.getItem('portfolio-idioma');
+        if (!l) l = /^pt/i.test(navigator.language) ? 'pt' : 'en';
+        document.documentElement.lang = l === 'en' ? 'en' : 'pt-BR';
+      } catch (e) {
+        /* mantém pt-BR */
+      }
     </script>
   </head>
   <body>

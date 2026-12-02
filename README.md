@@ -15,6 +15,7 @@ Portfólio front-end desenvolvido em **React** com **Vite** e **CSS Modules**, r
 - **Contato** com formulário validado (abre o app de e-mail do visitante com a mensagem pronta) e links para redes profissionais
 - Navegação fixa que destaca a seção visível (*scroll spy*) e menu hambúrguer no mobile
 - Tema **claro/escuro** salvo no navegador
+- Site **bilíngue (português/inglês)** com botão PT/EN no cabeçalho; na primeira visita usa o idioma do navegador e depois lembra a escolha
 - Layout **responsivo** (mobile e desktop) e cuidados de acessibilidade: foco visível, navegação por teclado, modal com foco preso e `prefers-reduced-motion`
 
 ## 🛠️ Tecnologias
@@ -70,9 +71,10 @@ src/
 │   ├── sections/      # Hero, About, Projects, Skills, Contact — uma pasta por seção
 │   ├── projects/      # ProjectCard, ProjectDetail (galeria) e ProjectFilter
 │   └── ui/            # Peças reutilizáveis: Button, Section, Modal, Tag, Avatar, Icon, Reveal, ThemeToggle
-├── context/           # ThemeContext (tema claro/escuro)
-├── hooks/             # useTheme, useActiveSection, useTilt, useInView, useContactForm
-├── data/              # Conteúdo do portfólio: perfil, projetos, habilidades, navegação
+├── context/           # ThemeContext (tema claro/escuro) e LanguageContext (PT/EN)
+├── hooks/             # useTheme, useLanguage, useActiveSection, useTilt, useInView, useContactForm
+├── data/              # Conteúdo do portfólio: perfil, projetos, habilidades, navegação ({ pt, en })
+├── i18n/              # Textos fixos da interface em português e inglês
 ├── styles/            # global.css: reset e tokens de design
 ├── App.jsx
 └── main.jsx

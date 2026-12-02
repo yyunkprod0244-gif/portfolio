@@ -1,15 +1,18 @@
 import { useEffect, useState } from 'react';
-import { secoes } from '../../../data/navegacao';
-import { perfil } from '../../../data/perfil';
+import { secoes as SECOES } from '../../../data/navegacao';
+import { useConteudo, useLanguage } from '../../../hooks/useLanguage';
 import { useActiveSection } from '../../../hooks/useActiveSection';
 import ThemeToggle from '../../ui/ThemeToggle/ThemeToggle';
+import LanguageToggle from '../../ui/LanguageToggle/LanguageToggle';
 import Icon from '../../ui/Icon/Icon';
 import styles from './Header.module.css';
 
-const IDS = secoes.map((s) => s.id);
+const IDS = SECOES.map((s) => s.id);
 
 /** Cabeçalho fixo com navegação entre seções, destaque da seção ativa e menu mobile. */
 export default function Header() {
+  const { t } = useLanguage();
+  const { perfil, secoes } = useConteudo();
   const ativa = useActiveSection(IDS);
   const [menuAberto, setMenuAberto] = useState(false);
   const [rolou, setRolou] = useState(false);
@@ -39,7 +42,7 @@ export default function Header() {
   return (
     <header className={`${styles.header} ${rolou || menuAberto ? styles.solido : ''}`}>
       <div className={`container ${styles.barra}`}>
-        <a href="#inicio" className={styles.logo} aria-label={`${perfil.nome} — voltar ao início`}>
+        <a href="#inicio" className={styles.logo} aria-label={`${perfil.nome} — ${t.header.voltarInicio}`}>
           <span className={styles.logoMarca}>{perfil.iniciais}</span>
           <span className={styles.logoNome}>{perfil.nome}</span>
         </a>
@@ -47,7 +50,7 @@ export default function Header() {
         <nav
           id="menu-principal"
           className={`${styles.nav} ${menuAberto ? styles.navAberto : ''}`}
-          aria-label="Navegação principal"
+          aria-label={t.header.navegacao}
         >
           <ul className={styles.lista}>
             {secoes.map(({ id, rotulo }) => (
@@ -66,6 +69,7 @@ export default function Header() {
         </nav>
 
         <div className={styles.acoes}>
+          <LanguageToggle />
           <ThemeToggle />
           <button
             type="button"
@@ -73,7 +77,7 @@ export default function Header() {
             onClick={() => setMenuAberto((v) => !v)}
             aria-expanded={menuAberto}
             aria-controls="menu-principal"
-            aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'}
+            aria-label={menuAberto ? t.header.fecharMenu : t.header.abrirMenu}
           >
             <Icon nome={menuAberto ? 'fechar' : 'menu'} tamanho={22} />
           </button>

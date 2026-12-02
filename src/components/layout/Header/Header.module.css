@@ -147,7 +147,8 @@
   }
 }
 
-@media (max-width: 420px) {
+/* Com os botões de idioma e tema, o nome só cabe a partir de ~480px */
+@media (max-width: 480px) {
   .logoNome {
     display: none;
   }

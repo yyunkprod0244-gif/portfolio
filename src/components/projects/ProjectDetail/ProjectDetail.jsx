@@ -2,13 +2,15 @@ import { useState } from 'react';
 import Tag from '../../ui/Tag/Tag';
 import Button from '../../ui/Button/Button';
 import Icon from '../../ui/Icon/Icon';
+import { useLanguage } from '../../../hooks/useLanguage';
 import styles from './ProjectDetail.module.css';
 
 /**
  * Conteúdo da modal de projeto: galeria de imagens, descrição completa,
  * destaques técnicos, tecnologias e links.
  */
-export default function ProjectDetail({ projeto }) {
+export default function ProjectDetail({ projeto, categoria }) {
+  const { t } = useLanguage();
   const [atual, setAtual] = useState(0);
   const {
     titulo,
@@ -20,7 +22,6 @@ export default function ProjectDetail({ projeto }) {
     repositorio,
     demo,
     ano,
-    categoria,
     emAndamento,
   } = projeto;
   const total = imagens.length;
@@ -43,7 +44,7 @@ export default function ProjectDetail({ projeto }) {
                 type="button"
                 className={`${styles.navegar} ${styles.anterior}`}
                 onClick={() => irPara(-1)}
-                aria-label="Imagem anterior"
+                aria-label={t.projetos.imagemAnterior}
               >
                 <Icon nome="anterior" tamanho={20} />
               </button>
@@ -51,7 +52,7 @@ export default function ProjectDetail({ projeto }) {
                 type="button"
                 className={`${styles.navegar} ${styles.proximo}`}
                 onClick={() => irPara(1)}
-                aria-label="Próxima imagem"
+                aria-label={t.projetos.proximaImagem}
               >
                 <Icon nome="proximo" tamanho={20} />
               </button>
@@ -67,7 +68,7 @@ export default function ProjectDetail({ projeto }) {
                 type="button"
                 className={`${styles.miniatura} ${i === atual ? styles.miniaturaAtiva : ''}`}
                 onClick={() => setAtual(i)}
-                aria-label={`Ver imagem ${i + 1} de ${total}: ${img.alt}`}
+                aria-label={t.projetos.verImagem(i + 1, total, img.alt)}
                 aria-current={i === atual ? 'true' : undefined}
               >
                 <img src={img.src} alt="" loading="lazy" />
@@ -81,19 +82,19 @@ export default function ProjectDetail({ projeto }) {
       <div className={styles.info}>
         <p className={styles.meta}>
           {categoria} · {ano}
-          {emAndamento && <span className={styles.selo}>Em desenvolvimento</span>}
+          {emAndamento && <span className={styles.selo}>{t.projetos.emDesenvolvimento}</span>}
         </p>
         <h2 className={styles.titulo}>{titulo}</h2>
         <p className={styles.subtitulo}>{subtitulo}</p>
 
         <div className={styles.colunas}>
           <div>
-            <h3 className={styles.rotulo}>Sobre o projeto</h3>
+            <h3 className={styles.rotulo}>{t.projetos.sobreProjeto}</h3>
             <p className={styles.descricao}>{descricao}</p>
           </div>
 
           <div>
-            <h3 className={styles.rotulo}>Destaques técnicos</h3>
+            <h3 className={styles.rotulo}>{t.projetos.destaques}</h3>
             <ul className={styles.destaques}>
               {destaques.map((item) => (
                 <li key={item}>
@@ -103,7 +104,7 @@ export default function ProjectDetail({ projeto }) {
               ))}
             </ul>
 
-            <h3 className={styles.rotulo}>Tecnologias</h3>
+            <h3 className={styles.rotulo}>{t.projetos.tecnologias}</h3>
             <ul className={styles.tags}>
               {tecnologias.map((tec) => (
                 <li key={tec}>
@@ -118,12 +119,12 @@ export default function ProjectDetail({ projeto }) {
           <div className={styles.acoes}>
             {repositorio && (
               <Button href={repositorio} externo variante={demo ? 'secundario' : 'primario'}>
-                <Icon nome="github" tamanho={18} /> Ver código
+                <Icon nome="github" tamanho={18} /> {t.projetos.verCodigo}
               </Button>
             )}
             {demo && (
               <Button href={demo} externo>
-                Ver demonstração <Icon nome="externo" tamanho={18} />
+                {t.projetos.verDemo} <Icon nome="externo" tamanho={18} />
               </Button>
             )}
           </div>

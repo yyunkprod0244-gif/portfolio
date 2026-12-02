@@ -1,5 +1,4 @@
-import { perfil } from '../../../data/perfil';
-import { projetos } from '../../../data/projetos';
+import { useConteudo, useLanguage } from '../../../hooks/useLanguage';
 import { useTilt } from '../../../hooks/useTilt';
 import Button from '../../ui/Button/Button';
 import Icon from '../../ui/Icon/Icon';
@@ -10,12 +9,14 @@ const CHIPS = [
   { texto: 'React', classe: 'chip1' },
   { texto: 'Next.js', classe: 'chip2' },
   { texto: 'Python', classe: 'chip3' },
-  { texto: 'IA', classe: 'chip4' },
+  { texto: { pt: 'IA', en: 'AI' }, classe: 'chip4' },
 ];
 
 /** Página inicial: apresentação e resumo profissional. */
 export default function Hero() {
   const tilt = useTilt(14);
+  const { idioma, t } = useLanguage();
+  const { perfil, projetos } = useConteudo();
 
   return (
     <section id="inicio" className={styles.hero} aria-labelledby="inicio-titulo">
@@ -27,7 +28,7 @@ export default function Hero() {
           </p>
 
           <h1 id="inicio-titulo" className={styles.titulo}>
-            Olá, eu sou {perfil.nome.split(' ')[0]}.
+            {t.hero.ola(perfil.nome.split(' ')[0])}
             <span className={`texto-degrade ${styles.cargo}`}>{perfil.cargo}</span>
           </h1>
 
@@ -35,10 +36,10 @@ export default function Hero() {
 
           <div className={styles.acoes}>
             <Button href="#projetos">
-              Ver projetos <Icon nome="seta" tamanho={18} />
+              {t.hero.verProjetos} <Icon nome="seta" tamanho={18} />
             </Button>
             <Button href="#contato" variante="secundario">
-              Fale comigo
+              {t.hero.faleComigo}
             </Button>
           </div>
         </div>
@@ -77,11 +78,11 @@ export default function Hero() {
             </div>
             <div className={styles.cartao}>
               <span className={styles.cartaoNumero}>{projetos.length}</span>
-              <span className={styles.cartaoRotulo}>projetos</span>
+              <span className={styles.cartaoRotulo}>{t.hero.projetos}</span>
             </div>
             {CHIPS.map((chip) => (
-              <span key={chip.texto} className={`${styles.chip} ${styles[chip.classe]}`}>
-                {chip.texto}
+              <span key={chip.classe} className={`${styles.chip} ${styles[chip.classe]}`}>
+                {typeof chip.texto === 'string' ? chip.texto : chip.texto[idioma]}
               </span>
             ))}
           </div>
@@ -89,7 +90,7 @@ export default function Hero() {
       </div>
 
       <a href="#sobre" className={styles.rolar}>
-        <span>rolar</span>
+        <span>{t.hero.rolar}</span>
         <span className={styles.rolarLinha} />
       </a>
     </section>

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import Icon from '../Icon/Icon';
+import { useLanguage } from '../../../hooks/useLanguage';
 import styles from './Modal.module.css';
 
 const FOCAVEIS =
@@ -15,6 +16,7 @@ const FOCAVEIS =
  */
 export default function Modal({ aberto, aoFechar, titulo, children }) {
   const painelRef = useRef(null);
+  const { t } = useLanguage();
 
   useEffect(() => {
     if (!aberto) return;
@@ -67,7 +69,7 @@ export default function Modal({ aberto, aoFechar, titulo, children }) {
         // Impede que o clique dentro do painel feche a modal
         onMouseDown={(e) => e.stopPropagation()}
       >
-        <button type="button" className={styles.fechar} onClick={aoFechar} aria-label="Fechar">
+        <button type="button" className={styles.fechar} onClick={aoFechar} aria-label={t.ui.fechar}>
           <Icon nome="fechar" tamanho={20} />
         </button>
         {children}

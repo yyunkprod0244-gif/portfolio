@@ -3,13 +3,15 @@ import { useState } from 'react';
 const VAZIO = { nome: '', email: '', mensagem: '' };
 const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-/** Regras de validação. Retorna um objeto { campo: 'mensagem de erro' }. */
+/**
+ * Regras de validação. Retorna { campo: true } para cada campo inválido —
+ * o texto do erro fica com o componente, que o mostra no idioma atual.
+ */
 export function validarContato(valores) {
   const erros = {};
-  if (valores.nome.trim().length < 2) erros.nome = 'Informe seu nome.';
-  if (!REGEX_EMAIL.test(valores.email.trim())) erros.email = 'Informe um e-mail válido.';
-  if (valores.mensagem.trim().length < 10)
-    erros.mensagem = 'Escreva uma mensagem com pelo menos 10 caracteres.';
+  if (valores.nome.trim().length < 2) erros.nome = true;
+  if (!REGEX_EMAIL.test(valores.email.trim())) erros.email = true;
+  if (valores.mensagem.trim().length < 10) erros.mensagem = true;
   return erros;
 }
 
@@ -57,7 +59,7 @@ export function useContactForm(aoEnviar) {
   }
 
   /** Erro só aparece depois que o campo foi tocado. */
-  const erroDe = (campo) => (tocados[campo] ? erros[campo] : undefined);
+  const temErro = (campo) => Boolean(tocados[campo] && erros[campo]);
 
-  return { valores, status, erroDe, handleChange, handleBlur, handleSubmit };
+  return { valores, status, temErro, handleChange, handleBlur, handleSubmit };
 }

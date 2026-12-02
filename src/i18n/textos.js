@@ -1,0 +1,212 @@
+/**
+ * Textos fixos da interface (botões, títulos de seção, rótulos de acessibilidade).
+ * O conteúdo do portfólio (perfil, projetos, habilidades) fica na pasta data/,
+ * com cada texto traduzível escrito como { pt: '...', en: '...' }.
+ */
+export const textos = {
+  pt: {
+    meta: {
+      titulo: 'Douglas Henrique · Desenvolvedor Full Stack em formação',
+      descricao:
+        'Portfólio de Douglas Henrique, desenvolvedor full stack em formação (Python na EBAC): projetos em React, Next.js, SASS, testes, CI/CD, Node.js e IA.',
+    },
+    pularConteudo: 'Pular para o conteúdo',
+    header: {
+      voltarInicio: 'voltar ao início',
+      navegacao: 'Navegação principal',
+      abrirMenu: 'Abrir menu',
+      fecharMenu: 'Fechar menu',
+    },
+    tema: {
+      ativarClaro: 'Ativar tema claro',
+      ativarEscuro: 'Ativar tema escuro',
+      claro: 'Tema claro',
+      escuro: 'Tema escuro',
+    },
+    idioma: {
+      rotulo: 'Switch to English',
+      titulo: 'English',
+    },
+    hero: {
+      ola: (nome) => `Olá, eu sou ${nome}.`,
+      verProjetos: 'Ver projetos',
+      faleComigo: 'Fale comigo',
+      projetos: 'projetos',
+      rolar: 'rolar',
+    },
+    sobre: {
+      rotulo: 'Sobre mim',
+      titulo: 'Do HTML puro ao back-end.',
+      numeros: ['projetos no portfólio', 'tecnologias aplicadas', 'áreas de atuação'],
+      formacao: 'Formação',
+      concluido: 'Concluído',
+      cursando: 'Cursando',
+      idiomas: 'Idiomas',
+      foraDoCodigo: 'Fora do código',
+    },
+    projetos: {
+      rotulo: 'Projetos',
+      titulo: 'Projetos do curso e projetos pessoais.',
+      descricao:
+        'Dos exercícios da EBAC, que exploram micro frontends, testes, performance e CI/CD, aos projetos pessoais com IA. Clique em um card para ver imagens e detalhes.',
+      filtrar: 'Filtrar projetos por categoria',
+      emDesenvolvimento: 'Em desenvolvimento',
+      verDetalhes: 'Ver detalhes',
+      verDetalhesDe: (titulo) => `Ver detalhes do projeto ${titulo}`,
+      detalhes: 'Detalhes',
+      tecnologias: 'Tecnologias',
+      demoDe: (titulo) => `Demonstração de ${titulo}`,
+      repoDe: (titulo) => `Repositório de ${titulo} no GitHub`,
+      imagemAnterior: 'Imagem anterior',
+      proximaImagem: 'Próxima imagem',
+      verImagem: (n, total, alt) => `Ver imagem ${n} de ${total}: ${alt}`,
+      sobreProjeto: 'Sobre o projeto',
+      destaques: 'Destaques técnicos',
+      verCodigo: 'Ver código',
+      verDemo: 'Ver demonstração',
+    },
+    habilidades: {
+      rotulo: 'Habilidades',
+      titulo: 'O que eu sei fazer — e onde já usei.',
+      descricao:
+        'Tecnologias organizadas por área. O indicador mostra em quantos projetos deste portfólio cada uma foi aplicada.',
+      usadoEm: (uso, total) => `Usado em ${uso} de ${total} projetos`,
+      projetos: (n) => (n === 1 ? 'projeto' : 'projetos'),
+      competencias: 'Competências',
+    },
+    contato: {
+      rotulo: 'Contato',
+      titulo: 'Vamos conversar?',
+      descricao:
+        'Está contratando, tem um projeto em mente ou quer trocar uma ideia sobre código, IA ou música? Mande uma mensagem.',
+      nome: 'Nome',
+      nomePlaceholder: 'Como posso te chamar?',
+      email: 'E-mail',
+      emailPlaceholder: 'voce@empresa.com',
+      mensagem: 'Mensagem',
+      mensagemPlaceholder: 'Conte um pouco sobre a vaga ou o projeto…',
+      enviar: 'Enviar mensagem',
+      enviado: 'Mensagem pronta! Seu app de e-mail foi aberto para concluir o envio.',
+      assunto: (nome) => `Contato pelo portfólio — ${nome}`,
+      prefereDireto: 'Prefere falar direto?',
+      beatstars: 'BeatStars (meus beats)',
+      erros: {
+        nome: 'Informe seu nome.',
+        email: 'Informe um e-mail válido.',
+        mensagem: 'Escreva uma mensagem com pelo menos 10 caracteres.',
+      },
+    },
+    footer: {
+      feitoCom: 'Feito com React, Vite e CSS Modules',
+      voltarTopo: 'Voltar ao topo ↑',
+    },
+    ui: {
+      fechar: 'Fechar',
+      fotoDe: (nome) => `Foto de ${nome}`,
+      iniciaisDe: (nome) => `Iniciais de ${nome}`,
+    },
+  },
+
+  en: {
+    meta: {
+      titulo: 'Douglas Henrique · Full Stack Developer in training',
+      descricao:
+        'Portfolio of Douglas Henrique, a full stack developer in training (Python at EBAC): projects in React, Next.js, SASS, testing, CI/CD, Node.js and AI.',
+    },
+    pularConteudo: 'Skip to content',
+    header: {
+      voltarInicio: 'back to top',
+      navegacao: 'Main navigation',
+      abrirMenu: 'Open menu',
+      fecharMenu: 'Close menu',
+    },
+    tema: {
+      ativarClaro: 'Switch to light theme',
+      ativarEscuro: 'Switch to dark theme',
+      claro: 'Light theme',
+      escuro: 'Dark theme',
+    },
+    idioma: {
+      rotulo: 'Mudar para português',
+      titulo: 'Português',
+    },
+    hero: {
+      ola: (nome) => `Hi, I'm ${nome}.`,
+      verProjetos: 'See projects',
+      faleComigo: 'Get in touch',
+      projetos: 'projects',
+      rolar: 'scroll',
+    },
+    sobre: {
+      rotulo: 'About me',
+      titulo: 'From plain HTML to the back end.',
+      numeros: ['projects in the portfolio', 'technologies used', 'areas of focus'],
+      formacao: 'Education',
+      concluido: 'Completed',
+      cursando: 'In progress',
+      idiomas: 'Languages',
+      foraDoCodigo: 'Outside of code',
+    },
+    projetos: {
+      rotulo: 'Projects',
+      titulo: 'Course projects and personal projects.',
+      descricao:
+        'From EBAC exercises exploring micro frontends, testing, performance and CI/CD to personal AI projects. Click a card to see images and details.',
+      filtrar: 'Filter projects by category',
+      emDesenvolvimento: 'In development',
+      verDetalhes: 'See details',
+      verDetalhesDe: (titulo) => `See details of the ${titulo} project`,
+      detalhes: 'Details',
+      tecnologias: 'Technologies',
+      demoDe: (titulo) => `${titulo} demo`,
+      repoDe: (titulo) => `${titulo} repository on GitHub`,
+      imagemAnterior: 'Previous image',
+      proximaImagem: 'Next image',
+      verImagem: (n, total, alt) => `See image ${n} of ${total}: ${alt}`,
+      sobreProjeto: 'About the project',
+      destaques: 'Technical highlights',
+      verCodigo: 'View code',
+      verDemo: 'View demo',
+    },
+    habilidades: {
+      rotulo: 'Skills',
+      titulo: 'What I can do — and where I have used it.',
+      descricao:
+        'Technologies grouped by area. The indicator shows how many projects in this portfolio used each one.',
+      usadoEm: (uso, total) => `Used in ${uso} of ${total} projects`,
+      projetos: (n) => (n === 1 ? 'project' : 'projects'),
+      competencias: 'Core skills',
+    },
+    contato: {
+      rotulo: 'Contact',
+      titulo: "Let's talk?",
+      descricao:
+        'Hiring, have a project in mind or want to chat about code, AI or music? Send me a message.',
+      nome: 'Name',
+      nomePlaceholder: 'What should I call you?',
+      email: 'Email',
+      emailPlaceholder: 'you@company.com',
+      mensagem: 'Message',
+      mensagemPlaceholder: 'Tell me a bit about the role or the project…',
+      enviar: 'Send message',
+      enviado: 'Message ready! Your email app has opened so you can finish sending it.',
+      assunto: (nome) => `Contact from portfolio — ${nome}`,
+      prefereDireto: 'Prefer to reach out directly?',
+      beatstars: 'BeatStars (my beats)',
+      erros: {
+        nome: 'Please enter your name.',
+        email: 'Please enter a valid email.',
+        mensagem: 'Write a message with at least 10 characters.',
+      },
+    },
+    footer: {
+      feitoCom: 'Built with React, Vite and CSS Modules',
+      voltarTopo: 'Back to top ↑',
+    },
+    ui: {
+      fechar: 'Close',
+      fotoDe: (nome) => `Photo of ${nome}`,
+      iniciaisDe: (nome) => `Initials of ${nome}`,
+    },
+  },
+};

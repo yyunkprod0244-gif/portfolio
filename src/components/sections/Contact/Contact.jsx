@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { perfil } from '../../../data/perfil';
+import { useConteudo, useLanguage } from '../../../hooks/useLanguage';
 import { useContactForm } from '../../../hooks/useContactForm';
 import Section from '../../ui/Section/Section';
 import Reveal from '../../ui/Reveal/Reveal';
@@ -36,41 +36,47 @@ const REDES = [
   { chave: 'github', rotulo: 'GitHub', icone: 'github' },
   { chave: 'linkedin', rotulo: 'LinkedIn', icone: 'linkedin' },
   { chave: 'instagram', rotulo: 'Instagram', icone: 'instagram' },
-  { chave: 'beatstars', rotulo: 'BeatStars (meus beats)', icone: 'musica' },
-].filter(({ chave }) => perfil.contato[chave]);
+  { chave: 'beatstars', icone: 'musica' }, // rótulo traduzido: t.contato.beatstars
+];
 
 export default function Contact() {
+  const { t } = useLanguage();
+  const { perfil } = useConteudo();
   const { email } = perfil.contato;
+  const { assunto: montarAssunto } = t.contato;
+  const redes = REDES.filter(({ chave }) => perfil.contato[chave]);
 
   // Sem back-end: abre o app de e-mail do visitante com a mensagem já preenchida.
   const enviarPorEmail = useCallback(
     ({ nome, email: remetente, mensagem }) => {
-      const assunto = encodeURIComponent(`Contato pelo portfólio — ${nome}`);
+      const assunto = encodeURIComponent(montarAssunto(nome));
       const corpo = encodeURIComponent(`${mensagem}\n\n— ${nome} (${remetente})`);
       window.location.href = `mailto:${email}?subject=${assunto}&body=${corpo}`;
     },
-    [email],
+    [email, montarAssunto],
   );
 
-  const { valores, status, erroDe, handleChange, handleBlur, handleSubmit } =
+  const { valores, status, temErro, handleChange, handleBlur, handleSubmit } =
     useContactForm(enviarPorEmail);
+  // O texto do erro vem do idioma atual (troca junto se o visitante mudar o idioma)
+  const erroDe = (campo) => (temErro(campo) ? t.contato.erros[campo] : undefined);
 
   return (
     <Section
       id="contato"
       numero="04"
-      rotulo="Contato"
-      titulo="Vamos conversar?"
-      descricao="Está contratando, tem um projeto em mente ou quer trocar uma ideia sobre código, IA ou música? Mande uma mensagem."
+      rotulo={t.contato.rotulo}
+      titulo={t.contato.titulo}
+      descricao={t.contato.descricao}
     >
       <div className={styles.grade}>
         <Reveal as="form" className={styles.form} onSubmit={handleSubmit} noValidate>
           <div className={styles.linha}>
             <Campo
               id="nome"
-              rotulo="Nome"
+              rotulo={t.contato.nome}
               autoComplete="name"
-              placeholder="Como posso te chamar?"
+              placeholder={t.contato.nomePlaceholder}
               value={valores.nome}
               onChange={handleChange}
               onBlur={handleBlur}
@@ -79,9 +85,9 @@ export default function Contact() {
             <Campo
               id="email"
               type="email"
-              rotulo="E-mail"
+              rotulo={t.contato.email}
               autoComplete="email"
-              placeholder="voce@empresa.com"
+              placeholder={t.contato.emailPlaceholder}
               value={valores.email}
               onChange={handleChange}
               onBlur={handleBlur}
@@ -90,10 +96,10 @@ export default function Contact() {
           </div>
           <Campo
             id="mensagem"
-            rotulo="Mensagem"
+            rotulo={t.contato.mensagem}
             multilinha
             rows={5}
-            placeholder="Conte um pouco sobre a vaga ou o projeto…"
+            placeholder={t.contato.mensagemPlaceholder}
             value={valores.mensagem}
             onChange={handleChange}
             onBlur={handleBlur}
@@ -102,13 +108,12 @@ export default function Contact() {
 
           <div className={styles.envio}>
             <Button type="submit">
-              Enviar mensagem <Icon nome="seta" tamanho={18} />
+              {t.contato.enviar} <Icon nome="seta" tamanho={18} />
             </Button>
             <p className={styles.status} role="status">
               {status === 'enviado' && (
                 <>
-                  <Icon nome="check" tamanho={18} /> Mensagem pronta! Seu app de e-mail foi aberto para
-                  concluir o envio.
+                  <Icon nome="check" tamanho={18} /> {t.contato.enviado}
                 </>
               )}
             </p>
@@ -116,17 +121,17 @@ export default function Contact() {
         </Reveal>
 
         <Reveal as="aside" atraso={120} className={styles.lateral}>
-          <p className={styles.lateralTitulo}>Prefere falar direto?</p>
+          <p className={styles.lateralTitulo}>{t.contato.prefereDireto}</p>
           <a className={styles.email} href={`mailto:${email}`}>
             {email}
           </a>
 
           <ul className={styles.redes}>
-            {REDES.map(({ chave, rotulo, icone }) => (
+            {redes.map(({ chave, rotulo, icone }) => (
               <li key={chave}>
                 <a href={perfil.contato[chave]} target="_blank" rel="noopener noreferrer">
                   <Icon nome={icone} tamanho={20} />
-                  <span>{rotulo}</span>
+                  <span>{rotulo ?? t.contato.beatstars}</span>
                   <Icon nome="externo" tamanho={16} />
                 </a>
               </li>
