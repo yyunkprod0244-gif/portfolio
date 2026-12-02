@@ -15,11 +15,12 @@ const NUMEROS = [
 ];
 
 /** Monta a lista de contatos ignorando os que não foram preenchidos em perfil.js. */
-function linksDeContato({ email, github, linkedin, beatstars }) {
+function linksDeContato({ email, github, linkedin, instagram, beatstars }) {
   return [
     email && { icone: 'email', rotulo: email, href: `mailto:${email}` },
     github && { icone: 'github', rotulo: github.replace('https://', ''), href: github, externo: true },
     linkedin && { icone: 'linkedin', rotulo: 'LinkedIn', href: linkedin, externo: true },
+    instagram && { icone: 'instagram', rotulo: 'Instagram', href: instagram, externo: true },
     beatstars && { icone: 'musica', rotulo: 'BeatStars', href: beatstars, externo: true },
   ].filter(Boolean);
 }
@@ -32,7 +33,7 @@ export default function About() {
       id="sobre"
       numero="01"
       rotulo="Sobre mim"
-      titulo="Do HTML puro ao back-end com IA."
+      titulo="Do HTML puro ao back-end."
     >
       <div className={styles.grade}>
         <Reveal as="aside" className={styles.cartao}>
@@ -96,6 +97,21 @@ export default function About() {
                     <span className={status === 'concluido' ? styles.concluido : styles.cursando}>
                       {status === 'concluido' ? 'Concluído' : 'Cursando'}
                     </span>
+                  </li>
+                ))}
+              </ul>
+
+              <h3 className={`${styles.blocoTitulo} ${styles.subBloco}`}>
+                <Icon nome="idioma" tamanho={18} /> Idiomas
+              </h3>
+              <ul className={styles.cursos}>
+                {perfil.idiomas.map(({ idioma, nivel, detalhe }) => (
+                  <li key={idioma}>
+                    <div>
+                      <strong>{idioma}</strong>
+                      {detalhe && <span className={styles.cursoDetalhe}>{detalhe}</span>}
+                    </div>
+                    <span className={styles.cursando}>{nivel}</span>
                   </li>
                 ))}
               </ul>

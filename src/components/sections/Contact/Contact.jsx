@@ -35,6 +35,7 @@ function Campo({ id, rotulo, erro, multilinha = false, ...props }) {
 const REDES = [
   { chave: 'github', rotulo: 'GitHub', icone: 'github' },
   { chave: 'linkedin', rotulo: 'LinkedIn', icone: 'linkedin' },
+  { chave: 'instagram', rotulo: 'Instagram', icone: 'instagram' },
   { chave: 'beatstars', rotulo: 'BeatStars (meus beats)', icone: 'musica' },
 ].filter(({ chave }) => perfil.contato[chave]);
 

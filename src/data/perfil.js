@@ -30,6 +30,15 @@ export const perfil = {
   ],
   instituicao: 'EBAC · Escola Britânica de Artes Criativas e Tecnologia',
 
+  idiomas: [
+    { idioma: 'Português', nivel: 'Nativo' },
+    {
+      idioma: 'Inglês',
+      nivel: 'Intermediário',
+      detalhe: 'Leio, escrevo e entendo bem; praticando a conversação',
+    },
+  ],
+
   /** Fora do código. */
   hobbies: [
     {
@@ -49,6 +58,7 @@ export const perfil = {
     email: 'yyunkprod0244@gmail.com',
     github: 'https://github.com/yyunkprod0244-gif',
     linkedin: 'https://www.linkedin.com/in/douglas-santos-2a306b385/',
+    instagram: 'https://www.instagram.com/yyunk_prod/',
     beatstars: 'https://www.beatstars.com/yyunkprod',
   },
 };
