@@ -4,7 +4,8 @@
  * Cada projeto tem:
  *  - categoria: id de uma das "categorias" do fim do arquivo (usada pelo filtro)
  *  - tecnologias: viram as tags do card e alimentam a contagem em "Habilidades"
- *  - imagens: capa + telas extras mostradas no detalhe (pasta /public/projetos)
+ *  - imagens: capa + telas extras mostradas no detalhe (pasta /public/projetos);
+ *    src pode ser { pt, en } para trocar a imagem junto com o idioma (arquivo -en.svg)
  *  - repositorio / demo: links externos (os dois são opcionais: use null para esconder)
  *  - emAndamento: true mostra o selo "Em desenvolvimento" no card e no detalhe
  *
@@ -63,11 +64,11 @@ export const projetos = [
     tecnologias: [IA, 'Node.js', 'JavaScript', 'Three.js', 'Claude API', 'FFmpeg'],
     imagens: [
       {
-        src: 'projetos/atlas-capa.svg',
+        src: { pt: 'projetos/atlas-capa.svg', en: 'projetos/atlas-capa-en.svg' },
         alt: { pt: 'A Torre Atlas em 3D com os andares iluminados', en: 'Atlas Tower in 3D with its floors lit up' },
       },
       {
-        src: 'projetos/atlas-detalhe.svg',
+        src: { pt: 'projetos/atlas-detalhe.svg', en: 'projetos/atlas-detalhe-en.svg' },
         alt: {
           pt: 'Módulos da Torre Atlas: torre, Capri, Estúdio, Publicação e site',
           en: 'Atlas Tower modules: tower, Capri, Studio, Publishing and website',
@@ -103,11 +104,11 @@ export const projetos = [
     tecnologias: ['React', 'Context API', 'Hooks', 'useMemo', 'CSS'],
     imagens: [
       {
-        src: 'projetos/pauta-capa.svg',
+        src: { pt: 'projetos/pauta-capa.svg', en: 'projetos/pauta-capa-en.svg' },
         alt: { pt: 'Tela principal da Pauta com a lista de tarefas', en: 'Pauta main screen with the task list' },
       },
       {
-        src: 'projetos/pauta-detalhe.svg',
+        src: { pt: 'projetos/pauta-detalhe.svg', en: 'projetos/pauta-detalhe-en.svg' },
         alt: { pt: 'Pauta com filtros de tarefas aplicados', en: 'Pauta with task filters applied' },
       },
     ],
@@ -140,14 +141,14 @@ export const projetos = [
     tecnologias: ['Next.js', 'Module Federation', 'Webpack', 'React', 'Monorepo'],
     imagens: [
       {
-        src: 'projetos/comanda-capa.svg',
+        src: { pt: 'projetos/comanda-capa.svg', en: 'projetos/comanda-capa-en.svg' },
         alt: {
           pt: 'Container da Comanda exibindo cardápio e pedido lado a lado',
           en: 'Comanda container showing menu and order side by side',
         },
       },
       {
-        src: 'projetos/comanda-detalhe.svg',
+        src: { pt: 'projetos/comanda-detalhe.svg', en: 'projetos/comanda-detalhe-en.svg' },
         alt: { pt: 'Diagrama dos micro frontends da Comanda', en: 'Diagram of the Comanda micro frontends' },
       },
     ],
@@ -180,7 +181,7 @@ export const projetos = [
     tecnologias: ['GitHub Actions', 'Vite', 'React', 'GitHub Pages', TESTES],
     imagens: [
       {
-        src: 'projetos/cometa-capa.svg',
+        src: { pt: 'projetos/cometa-capa.svg', en: 'projetos/cometa-capa-en.svg' },
         alt: { pt: 'Tela do app Cometa com metas em andamento', en: 'Cometa app screen with goals in progress' },
       },
       {
@@ -217,11 +218,11 @@ export const projetos = [
     tecnologias: ['Next.js', 'TypeScript', 'Jest', 'Testing Library', TESTES],
     imagens: [
       {
-        src: 'projetos/nebula-capa.svg',
+        src: { pt: 'projetos/nebula-capa.svg', en: 'projetos/nebula-capa-en.svg' },
         alt: { pt: 'Tela da Nébula com tarefas e formulário', en: 'Nébula screen with tasks and form' },
       },
       {
-        src: 'projetos/nebula-detalhe.svg',
+        src: { pt: 'projetos/nebula-detalhe.svg', en: 'projetos/nebula-detalhe-en.svg' },
         alt: { pt: 'Resultado dos testes da Nébula no terminal', en: 'Nébula test results in the terminal' },
       },
     ],
@@ -251,11 +252,11 @@ export const projetos = [
     tecnologias: ['SASS', 'BEM', 'HTML', 'CSS', 'JavaScript'],
     imagens: [
       {
-        src: 'projetos/nova-dimensao-capa.svg',
+        src: { pt: 'projetos/nova-dimensao-capa.svg', en: 'projetos/nova-dimensao-capa-en.svg' },
         alt: { pt: 'Página inicial da Nova Dimensão Web', en: 'Nova Dimensão Web home page' },
       },
       {
-        src: 'projetos/nova-dimensao-detalhe.svg',
+        src: { pt: 'projetos/nova-dimensao-detalhe.svg', en: 'projetos/nova-dimensao-detalhe-en.svg' },
         alt: { pt: 'Estrutura de partials SASS do projeto', en: "The project's SASS partials structure" },
       },
     ],
@@ -294,11 +295,11 @@ export const projetos = [
     tecnologias: ['Bootstrap', 'Lighthouse', 'Performance', 'HTML', 'CSS'],
     imagens: [
       {
-        src: 'projetos/estilo-livre-capa.svg',
+        src: { pt: 'projetos/estilo-livre-capa.svg', en: 'projetos/estilo-livre-capa-en.svg' },
         alt: { pt: 'Página inicial da barbearia Estilo Livre', en: 'Estilo Livre barbershop home page' },
       },
       {
-        src: 'projetos/estilo-livre-detalhe.svg',
+        src: { pt: 'projetos/estilo-livre-detalhe.svg', en: 'projetos/estilo-livre-detalhe-en.svg' },
         alt: {
           pt: 'Notas do Lighthouse antes e depois da otimização',
           en: 'Lighthouse scores before and after optimization',
