@@ -41,26 +41,6 @@ export const projetos = [
     demo: null,
   },
   {
-    id: 'cortes-gta',
-    titulo: 'Cortes de GTA 6',
-    subtitulo: 'Clipes de gameplay produzidos com IA',
-    categoria: 'IA & Back-end',
-    ano: 2026,
-    resumo:
-      'Cortes de gameplay de GTA 6 produzidos com a ajuda do app do Claude para Windows, juntando games, criação de conteúdo e IA.',
-    descricao:
-      'Projeto que nasceu do meu passatempo com video games. Usei o app do Claude para Windows como parceiro de produção para transformar gameplay de GTA 6 em cortes para as redes sociais. Foi um jeito prático de levar a IA para o dia a dia, aplicando o que aprendi nos cursos de IA da EBAC.',
-    destaques: [
-      'IA usada como parceira no processo de criação',
-      'Cortes pensados para as redes sociais',
-      'Une games, criação de conteúdo e tecnologia',
-    ],
-    tecnologias: ['IA', 'Claude', 'Edição de vídeo'],
-    imagens: [{ src: 'projetos/gta-capa.svg', alt: 'Capa dos cortes de GTA 6' }],
-    repositorio: null,
-    demo: null,
-  },
-  {
     id: 'pauta',
     titulo: 'Pauta',
     subtitulo: 'Todo List com React avançado',

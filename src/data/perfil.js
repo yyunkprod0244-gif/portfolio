@@ -50,7 +50,7 @@ export const perfil = {
     {
       icone: 'controle',
       titulo: 'Video games',
-      texto: 'Meu passatempo favorito, e às vezes vira projeto, como os cortes de GTA 6.',
+      texto: 'Meu passatempo favorito para descansar a cabeça depois do código.',
     },
   ],
 
