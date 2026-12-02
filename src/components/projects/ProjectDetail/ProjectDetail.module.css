@@ -94,6 +94,17 @@
   color: var(--cor-destaque);
 }
 
+.selo {
+  display: inline-block;
+  margin-left: 0.75rem;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--cor-destaque-2) 60%, transparent);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  color: var(--cor-destaque-2);
+  vertical-align: middle;
+}
+
 .titulo {
   margin-top: 0.4rem;
   font-size: clamp(1.9rem, 4vw, 2.6rem);

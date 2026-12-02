@@ -67,6 +67,21 @@
   transform: none;
 }
 
+.selo {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--cor-destaque-2) 60%, transparent);
+  border-radius: 999px;
+  background: var(--cor-fundo);
+  font-family: var(--fonte-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cor-destaque-2);
+}
+
 /* ---------- Corpo ---------- */
 .corpo {
   display: flex;

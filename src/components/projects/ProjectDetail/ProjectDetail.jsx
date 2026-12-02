@@ -10,8 +10,19 @@ import styles from './ProjectDetail.module.css';
  */
 export default function ProjectDetail({ projeto }) {
   const [atual, setAtual] = useState(0);
-  const { titulo, subtitulo, descricao, destaques, tecnologias, imagens, repositorio, demo, ano, categoria } =
-    projeto;
+  const {
+    titulo,
+    subtitulo,
+    descricao,
+    destaques,
+    tecnologias,
+    imagens,
+    repositorio,
+    demo,
+    ano,
+    categoria,
+    emAndamento,
+  } = projeto;
   const total = imagens.length;
   const imagem = imagens[atual];
 
@@ -70,6 +81,7 @@ export default function ProjectDetail({ projeto }) {
       <div className={styles.info}>
         <p className={styles.meta}>
           {categoria} · {ano}
+          {emAndamento && <span className={styles.selo}>Em desenvolvimento</span>}
         </p>
         <h2 className={styles.titulo}>{titulo}</h2>
         <p className={styles.subtitulo}>{subtitulo}</p>
@@ -102,16 +114,20 @@ export default function ProjectDetail({ projeto }) {
           </div>
         </div>
 
-        <div className={styles.acoes}>
-          <Button href={repositorio} externo variante={demo ? 'secundario' : 'primario'}>
-            <Icon nome="github" tamanho={18} /> Ver código
-          </Button>
-          {demo && (
-            <Button href={demo} externo>
-              Ver demonstração <Icon nome="externo" tamanho={18} />
-            </Button>
-          )}
-        </div>
+        {(repositorio || demo) && (
+          <div className={styles.acoes}>
+            {repositorio && (
+              <Button href={repositorio} externo variante={demo ? 'secundario' : 'primario'}>
+                <Icon nome="github" tamanho={18} /> Ver código
+              </Button>
+            )}
+            {demo && (
+              <Button href={demo} externo>
+                Ver demonstração <Icon nome="externo" tamanho={18} />
+              </Button>
+            )}
+          </div>
+        )}
       </div>
     </article>
   );

@@ -2,10 +2,11 @@
  * Projetos exibidos na seção "Projetos".
  *
  * Cada projeto tem:
- *  - categoria: usada pelo filtro (React, Next.js, CSS & Layout, Qualidade)
+ *  - categoria: usada pelo filtro (veja "categorias" no fim do arquivo)
  *  - tecnologias: viram as tags do card e alimentam a contagem em "Habilidades"
  *  - imagens: capa + telas extras mostradas no detalhe (pasta /public/projetos)
- *  - repositorio / demo: links externos (demo é opcional)
+ *  - repositorio / demo: links externos (os dois são opcionais: use null para esconder)
+ *  - emAndamento: true mostra o selo "Em desenvolvimento" no card e no detalhe
  *
  * ⚠️ Confira os links de repositório e demo antes de publicar.
  */
@@ -13,6 +14,52 @@ const GITHUB = 'https://github.com/yyunkprod0244-gif';
 const PAGES = 'https://yyunkprod0244-gif.github.io';
 
 export const projetos = [
+  {
+    id: 'atlas',
+    titulo: 'Torre Atlas',
+    subtitulo: 'Empresa de sites em 3D movida a agentes de IA',
+    categoria: 'IA & Back-end',
+    ano: 2026,
+    emAndamento: true,
+    resumo:
+      'Uma torre 3D de 9 andares onde agentes de IA tocam uma empresa de criação de sites, com assistente de voz, estúdio de vídeo e publicação nas redes.',
+    descricao:
+      'A Torre Atlas é o meu maior projeto pessoal e ainda está em construção. A empresa Atlas Digital Engineering é desenhada como uma torre em 3D com 9 andares e 54 salas, e cada departamento tem agentes de IA trabalhando. No centro fica o Mega Brain, que distribui o trabalho entre os andares e mostra tudo ao vivo. Junto da torre vêm a assistente de voz Capri, um Estúdio que edita vídeos com FFmpeg e gera legendas com Whisper, uma página de Publicação que agenda posts pelas APIs oficiais das redes e o site de vendas da empresa. Tudo roda em um servidor Node.js local, com a IA ligada pela API do Claude ou por modelos locais.',
+    destaques: [
+      'Torre 3D interativa com Three.js: 9 andares, 54 salas e agentes',
+      'Servidor Node.js com rotas de IA, voz, estúdio e publicação',
+      'Assistente de voz ligada à API do Claude ou a uma IA local',
+      'Edição de vídeo automatizada com FFmpeg e legendas com Whisper',
+      'Central de Controle: cada departamento fica desligado, pede aprovação ou age sozinho',
+    ],
+    tecnologias: ['IA', 'Node.js', 'JavaScript', 'Three.js', 'Claude API', 'FFmpeg'],
+    imagens: [
+      { src: 'projetos/atlas-capa.svg', alt: 'A Torre Atlas em 3D com os andares iluminados' },
+      { src: 'projetos/atlas-detalhe.svg', alt: 'Módulos da Torre Atlas: torre, Capri, Estúdio, Publicação e site' },
+    ],
+    repositorio: `${GITHUB}/atlas-torre`,
+    demo: null,
+  },
+  {
+    id: 'cortes-gta',
+    titulo: 'Cortes de GTA 6',
+    subtitulo: 'Clipes de gameplay produzidos com IA',
+    categoria: 'IA & Back-end',
+    ano: 2026,
+    resumo:
+      'Cortes de gameplay de GTA 6 produzidos com a ajuda do app do Claude para Windows, juntando games, criação de conteúdo e IA.',
+    descricao:
+      'Projeto que nasceu do meu passatempo com video games. Usei o app do Claude para Windows como parceiro de produção para transformar gameplay de GTA 6 em cortes para as redes sociais. Foi um jeito prático de levar a IA para o dia a dia, aplicando o que aprendi nos cursos de IA da EBAC.',
+    destaques: [
+      'IA usada como parceira no processo de criação',
+      'Cortes pensados para as redes sociais',
+      'Une games, criação de conteúdo e tecnologia',
+    ],
+    tecnologias: ['IA', 'Claude', 'Edição de vídeo'],
+    imagens: [{ src: 'projetos/gta-capa.svg', alt: 'Capa dos cortes de GTA 6' }],
+    repositorio: null,
+    demo: null,
+  },
   {
     id: 'pauta',
     titulo: 'Pauta',
@@ -34,7 +81,7 @@ export const projetos = [
       { src: 'projetos/pauta-capa.svg', alt: 'Tela principal da Pauta com a lista de tarefas' },
       { src: 'projetos/pauta-detalhe.svg', alt: 'Pauta com filtros de tarefas aplicados' },
     ],
-    repositorio: `${GITHUB}/todo-react-avancado`,
+    repositorio: `${GITHUB}/check.in`,
     demo: null,
   },
   {
@@ -130,7 +177,7 @@ export const projetos = [
       { src: 'projetos/nova-dimensao-capa.svg', alt: 'Página inicial da Nova Dimensão Web' },
       { src: 'projetos/nova-dimensao-detalhe.svg', alt: 'Estrutura de partials SASS do projeto' },
     ],
-    repositorio: `${GITHUB}/nova-dimensao-web`,
+    repositorio: `${GITHUB}/agencia-criativa-web-v1`,
     demo: null,
   },
   {
@@ -160,4 +207,4 @@ export const projetos = [
 ];
 
 /** Categorias disponíveis no filtro, na ordem em que aparecem. */
-export const categorias = ['Todos', 'React', 'Next.js', 'CSS & Layout', 'Qualidade'];
+export const categorias = ['Todos', 'IA & Back-end', 'React', 'Next.js', 'CSS & Layout', 'Qualidade'];

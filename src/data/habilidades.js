@@ -23,6 +23,12 @@ export const gruposDeHabilidades = [
     itens: ['React', 'Hooks', 'Context API', 'useMemo', 'Next.js', 'Module Federation'],
   },
   {
+    id: 'backend-ia',
+    titulo: 'Back-end & IA',
+    descricao: 'O novo capítulo: servidor, dados e agentes de IA.',
+    itens: ['Python', 'Node.js', 'IA', 'Claude API', 'Three.js', 'FFmpeg'],
+  },
+  {
     id: 'qualidade',
     titulo: 'Qualidade & Entrega',
     descricao: 'Testar, medir e publicar com confiança.',

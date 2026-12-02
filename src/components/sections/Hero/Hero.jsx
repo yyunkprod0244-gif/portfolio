@@ -9,8 +9,8 @@ import styles from './Hero.module.css';
 const CHIPS = [
   { texto: 'React', classe: 'chip1' },
   { texto: 'Next.js', classe: 'chip2' },
-  { texto: 'SASS', classe: 'chip3' },
-  { texto: 'Jest', classe: 'chip4' },
+  { texto: 'Python', classe: 'chip3' },
+  { texto: 'IA', classe: 'chip4' },
 ];
 
 /** Página inicial: apresentação e resumo profissional. */
@@ -67,7 +67,7 @@ export default function Hero() {
                   {'\n'}    {'<'}
                   <span className={styles.t}>Dev</span>
                   {'\n'}      <span className={styles.a}>nome</span>=<span className={styles.s}>&quot;{perfil.nome}&quot;</span>
-                  {'\n'}      <span className={styles.a}>foco</span>=<span className={styles.s}>&quot;front-end&quot;</span>
+                  {'\n'}      <span className={styles.a}>foco</span>=<span className={styles.s}>&quot;full-stack&quot;</span>
                   {'\n'}      <span className={styles.a}>projetos</span>={'{'}<span className={styles.n}>{projetos.length}</span>{'}'}
                   {'\n'}    {'/>'}
                   {'\n'}  );

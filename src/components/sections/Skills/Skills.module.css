@@ -4,6 +4,11 @@
   gap: 1.25rem;
 }
 
+/* Com número ímpar de grupos, o último ocupa a linha inteira */
+.grade > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 /* ---------- Grupo ---------- */
 .grupo {
   padding: 1.6rem;

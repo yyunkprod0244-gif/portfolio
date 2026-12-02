@@ -41,6 +41,27 @@ const caminhos = {
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   anterior: <path d="m15 6-6 6 6 6" />,
   proximo: <path d="m9 6 6 6-6 6" />,
+  musica: (
+    <>
+      <path d="M9 18V5l11-2v13" />
+      <circle cx="6" cy="18" r="3" />
+      <circle cx="17" cy="16" r="3" />
+    </>
+  ),
+  controle: (
+    <>
+      <path d="M7.5 7h9a5 5 0 0 1 4.9 6l-.8 4a2.4 2.4 0 0 1-4.2 1L14.5 16h-5l-1.9 2a2.4 2.4 0 0 1-4.2-1l-.8-4a5 5 0 0 1 4.9-6Z" />
+      <path d="M8 10v3M6.5 11.5h3" />
+      <circle cx="15.5" cy="10.5" r=".6" fill="currentColor" />
+      <circle cx="17" cy="12.5" r=".6" fill="currentColor" />
+    </>
+  ),
+  livro: (
+    <>
+      <path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2Zm0 0A2 2 0 0 0 6 22h13v-4" />
+      <path d="M9 7h6" />
+    </>
+  ),
 };
 
 export default function Icon({ nome, tamanho = 20, titulo, ...resto }) {

@@ -11,15 +11,16 @@ const totalTecnologias = new Set(projetos.flatMap((p) => p.tecnologias)).size;
 const NUMEROS = [
   { valor: projetos.length, rotulo: 'projetos no portfólio' },
   { valor: totalTecnologias, rotulo: 'tecnologias aplicadas' },
-  { valor: new Set(projetos.map((p) => p.categoria)).size, rotulo: 'áreas do front-end' },
+  { valor: new Set(projetos.map((p) => p.categoria)).size, rotulo: 'áreas de atuação' },
 ];
 
 /** Monta a lista de contatos ignorando os que não foram preenchidos em perfil.js. */
-function linksDeContato({ email, github, linkedin }) {
+function linksDeContato({ email, github, linkedin, beatstars }) {
   return [
     email && { icone: 'email', rotulo: email, href: `mailto:${email}` },
     github && { icone: 'github', rotulo: github.replace('https://', ''), href: github, externo: true },
     linkedin && { icone: 'linkedin', rotulo: 'LinkedIn', href: linkedin, externo: true },
+    beatstars && { icone: 'musica', rotulo: 'BeatStars', href: beatstars, externo: true },
   ].filter(Boolean);
 }
 
@@ -31,7 +32,7 @@ export default function About() {
       id="sobre"
       numero="01"
       rotulo="Sobre mim"
-      titulo="Do HTML puro ao deploy automatizado."
+      titulo="Do HTML puro ao back-end com IA."
     >
       <div className={styles.grade}>
         <Reveal as="aside" className={styles.cartao}>
@@ -78,6 +79,52 @@ export default function About() {
               </Reveal>
             ))}
           </dl>
+
+          <div className={styles.blocos}>
+            <Reveal as="section" atraso={120} className={styles.bloco} aria-labelledby="formacao-titulo">
+              <h3 id="formacao-titulo" className={styles.blocoTitulo}>
+                <Icon nome="livro" tamanho={18} /> Formação
+              </h3>
+              <p className={styles.instituicao}>{perfil.instituicao}</p>
+              <ul className={styles.cursos}>
+                {perfil.formacao.map(({ curso, detalhe, status }) => (
+                  <li key={curso}>
+                    <div>
+                      <strong>{curso}</strong>
+                      {detalhe && <span className={styles.cursoDetalhe}>{detalhe}</span>}
+                    </div>
+                    <span className={status === 'concluido' ? styles.concluido : styles.cursando}>
+                      {status === 'concluido' ? 'Concluído' : 'Cursando'}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+
+            <Reveal as="section" atraso={200} className={styles.bloco} aria-labelledby="hobbies-titulo">
+              <h3 id="hobbies-titulo" className={styles.blocoTitulo}>
+                Fora do código
+              </h3>
+              <ul className={styles.hobbies}>
+                {perfil.hobbies.map(({ icone, titulo, texto, link }) => (
+                  <li key={titulo}>
+                    <span className={styles.hobbyIcone}>
+                      <Icon nome={icone} tamanho={20} />
+                    </span>
+                    <div>
+                      <strong>{titulo}</strong>
+                      <p>{texto}</p>
+                      {link && (
+                        <a href={link.href} target="_blank" rel="noopener noreferrer" className={styles.hobbyLink}>
+                          {link.rotulo} <Icon nome="externo" tamanho={14} />
+                        </a>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
         </div>
       </div>
     </Section>

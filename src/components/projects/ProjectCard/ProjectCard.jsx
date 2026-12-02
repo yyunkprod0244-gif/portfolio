@@ -10,7 +10,8 @@ const MAX_TAGS = 4;
  * apenas os cards que entram/saem são renderizados de novo.
  */
 function ProjectCard({ projeto, indice, aoAbrir }) {
-  const { id, titulo, subtitulo, resumo, tecnologias, imagens, repositorio, demo, categoria } = projeto;
+  const { id, titulo, subtitulo, resumo, tecnologias, imagens, repositorio, demo, categoria, emAndamento } =
+    projeto;
   const capa = imagens[0];
   const tagsExtras = tecnologias.length - MAX_TAGS;
 
@@ -23,6 +24,7 @@ function ProjectCard({ projeto, indice, aoAbrir }) {
         aria-label={`Ver detalhes do projeto ${titulo}`}
       >
         <img src={capa.src} alt={capa.alt} loading="lazy" width="800" height="500" />
+        {emAndamento && <span className={styles.selo}>Em desenvolvimento</span>}
         <span className={styles.capaAcao} aria-hidden="true">
           Ver detalhes <Icon nome="seta" tamanho={16} />
         </span>
@@ -62,14 +64,16 @@ function ProjectCard({ projeto, indice, aoAbrir }) {
                 <Icon nome="externo" tamanho={18} />
               </a>
             )}
-            <a
-              href={repositorio}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Repositório de ${titulo} no GitHub`}
-            >
-              <Icon nome="github" tamanho={18} />
-            </a>
+            {repositorio && (
+              <a
+                href={repositorio}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Repositório de ${titulo} no GitHub`}
+              >
+                <Icon nome="github" tamanho={18} />
+              </a>
+            )}
           </div>
         </div>
       </div>

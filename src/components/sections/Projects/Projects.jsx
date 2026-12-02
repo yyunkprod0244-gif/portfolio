@@ -35,8 +35,8 @@ export default function Projects() {
       id="projetos"
       numero="02"
       rotulo="Projetos"
-      titulo="Trabalhos selecionados do curso."
-      descricao="Cada projeto explora uma parte diferente do front-end — de arquitetura com micro frontends a testes, performance e CI/CD. Clique em um card para ver imagens e detalhes."
+      titulo="Projetos do curso e projetos pessoais."
+      descricao="Dos exercícios da EBAC, que exploram micro frontends, testes, performance e CI/CD, aos projetos pessoais com IA. Clique em um card para ver imagens e detalhes."
     >
       <ProjectFilter
         categorias={categorias}

@@ -35,6 +35,7 @@ function Campo({ id, rotulo, erro, multilinha = false, ...props }) {
 const REDES = [
   { chave: 'github', rotulo: 'GitHub', icone: 'github' },
   { chave: 'linkedin', rotulo: 'LinkedIn', icone: 'linkedin' },
+  { chave: 'beatstars', rotulo: 'BeatStars (meus beats)', icone: 'musica' },
 ].filter(({ chave }) => perfil.contato[chave]);
 
 export default function Contact() {
@@ -59,7 +60,7 @@ export default function Contact() {
       numero="04"
       rotulo="Contato"
       titulo="Vamos conversar?"
-      descricao="Está contratando, tem um projeto em mente ou quer trocar uma ideia sobre front-end? Mande uma mensagem."
+      descricao="Está contratando, tem um projeto em mente ou quer trocar uma ideia sobre código, IA ou música? Mande uma mensagem."
     >
       <div className={styles.grade}>
         <Reveal as="form" className={styles.form} onSubmit={handleSubmit} noValidate>
