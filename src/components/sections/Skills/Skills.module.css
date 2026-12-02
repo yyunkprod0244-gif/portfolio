@@ -1,0 +1,131 @@
+.grade {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+/* ---------- Grupo ---------- */
+.grupo {
+  padding: 1.6rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-g);
+  background: var(--cor-superficie);
+}
+
+.grupoTitulo {
+  font-size: 1.3rem;
+}
+
+.grupoDescricao {
+  margin-top: 0.3rem;
+  font-size: 0.93rem;
+  color: var(--cor-texto-suave);
+}
+
+.itens {
+  display: grid;
+  margin-top: 1.1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.7rem;
+  border-top: 1px dashed var(--cor-borda);
+}
+
+.nome {
+  font-weight: 500;
+}
+
+.uso {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.74rem;
+  color: var(--cor-texto-suave);
+  white-space: nowrap;
+}
+
+.barra {
+  position: relative;
+  width: 64px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--cor-superficie-2);
+  overflow: hidden;
+}
+
+.barra::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--degrade);
+  transform: scaleX(var(--proporcao));
+  transform-origin: left;
+}
+
+/* ---------- Competências ---------- */
+.subtitulo {
+  margin: clamp(3rem, 6vw, 4rem) 0 1.25rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cor-texto-suave);
+}
+
+.competencias {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-g);
+  background: var(--cor-borda);
+  overflow: hidden;
+}
+
+.competencia {
+  padding: 1.5rem;
+  background: var(--cor-fundo);
+}
+
+.competenciaNumero {
+  font-family: var(--fonte-mono);
+  font-size: 0.78rem;
+  color: var(--cor-destaque);
+}
+
+.competencia h4 {
+  margin-top: 0.75rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+}
+
+.competencia p {
+  margin-top: 0.4rem;
+  font-size: 0.92rem;
+  color: var(--cor-texto-suave);
+}
+
+@media (max-width: 960px) {
+  .competencias {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .grade,
+  .competencias {
+    grid-template-columns: 1fr;
+  }
+}

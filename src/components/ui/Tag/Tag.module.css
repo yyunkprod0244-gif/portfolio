@@ -1,0 +1,19 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.65rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
+  background: var(--cor-superficie-2);
+  font-family: var(--fonte-mono);
+  font-size: 0.74rem;
+  line-height: 1.3;
+  color: var(--cor-texto-suave);
+  white-space: nowrap;
+}
+
+.destaque {
+  border-color: color-mix(in srgb, var(--cor-destaque) 45%, transparent);
+  background: color-mix(in srgb, var(--cor-destaque) 12%, transparent);
+  color: var(--cor-destaque);
+}

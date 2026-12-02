@@ -1,0 +1,45 @@
+.secao {
+  padding-block: clamp(4.5rem, 10vw, 8rem);
+}
+
+.cabecalho {
+  max-width: 46rem;
+  margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.rotulo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cor-destaque);
+}
+
+.numero {
+  color: var(--cor-texto-suave);
+}
+
+.numero::after {
+  content: '';
+  display: inline-block;
+  width: 2rem;
+  height: 1px;
+  margin-left: 0.75rem;
+  vertical-align: middle;
+  background: var(--cor-borda-forte);
+}
+
+.titulo {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 800;
+}
+
+.descricao {
+  margin-top: 1rem;
+  font-size: 1.075rem;
+  color: var(--cor-texto-suave);
+}

@@ -1,0 +1,209 @@
+/* =========================================================
+   Estilos globais: reset, tokens de design e utilitários.
+   Todo o resto da estilização fica em CSS Modules,
+   ao lado de cada componente.
+   ========================================================= */
+
+/* ---------- Tokens: tema escuro (padrão) ---------- */
+:root,
+[data-tema='escuro'] {
+  --cor-fundo: #0d0b14;
+  --cor-superficie: #15121f;
+  --cor-superficie-2: #1d1929;
+  --cor-borda: rgb(255 255 255 / 0.08);
+  --cor-borda-forte: rgb(255 255 255 / 0.16);
+  --cor-texto: #ece9f5;
+  --cor-texto-suave: #a49fb8;
+  --cor-destaque: #a78bfa;
+  --cor-destaque-2: #5eead4;
+  --cor-sobre-destaque: #0d0b14;
+  --cor-erro: #fb7185;
+  --cor-sucesso: #5eead4;
+  --degrade: linear-gradient(115deg, #c4b5fd 0%, #a78bfa 35%, #5eead4 100%);
+  --brilho-1: rgb(167 139 250 / 0.22);
+  --brilho-2: rgb(94 234 212 / 0.12);
+  --grade: rgb(255 255 255 / 0.035);
+  --sombra: 0 24px 60px -24px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
+
+/* ---------- Tokens: tema claro ---------- */
+[data-tema='claro'] {
+  --cor-fundo: #f7f5fb;
+  --cor-superficie: #ffffff;
+  --cor-superficie-2: #efebf7;
+  --cor-borda: rgb(30 16 60 / 0.1);
+  --cor-borda-forte: rgb(30 16 60 / 0.2);
+  --cor-texto: #17131f;
+  --cor-texto-suave: #5d5670;
+  --cor-destaque: #6d28d9;
+  --cor-destaque-2: #0f766e;
+  --cor-sobre-destaque: #ffffff;
+  --cor-erro: #be123c;
+  --cor-sucesso: #0f766e;
+  --degrade: linear-gradient(115deg, #7c3aed 0%, #6d28d9 40%, #0f766e 100%);
+  --brilho-1: rgb(124 58 237 / 0.14);
+  --brilho-2: rgb(15 118 110 / 0.1);
+  --grade: rgb(30 16 60 / 0.045);
+  --sombra: 0 24px 50px -28px rgb(40 20 80 / 0.35);
+  color-scheme: light;
+}
+
+/* ---------- Tokens independentes de tema ---------- */
+:root {
+  --fonte-titulo: 'Bricolage Grotesque', system-ui, sans-serif;
+  --fonte-texto: 'Instrument Sans', system-ui, sans-serif;
+  --fonte-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --raio-p: 8px;
+  --raio-m: 14px;
+  --raio-g: 22px;
+
+  --largura-max: 1160px;
+  --altura-header: 72px;
+  --transicao: 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---------- Reset enxuto ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  /* Grade sutil + dois focos de luz: dão profundidade sem pesar */
+  background-image:
+    radial-gradient(60rem 40rem at 85% -10%, var(--brilho-1), transparent 60%),
+    radial-gradient(50rem 35rem at -10% 40%, var(--brilho-2), transparent 60%),
+    linear-gradient(var(--grade) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grade) 1px, transparent 1px);
+  background-size: auto, auto, 56px 56px, 56px 56px;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color var(--transicao),
+    color var(--transicao);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--cor-destaque);
+  color: var(--cor-sobre-destaque);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cor-destaque);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Seções descem abaixo do header fixo quando navegadas por âncora */
+section[id] {
+  scroll-margin-top: var(--altura-header);
+}
+
+/* ---------- Utilitários ---------- */
+.container {
+  width: min(100% - 2.5rem, var(--largura-max));
+  margin-inline: auto;
+}
+
+.texto-degrade {
+  background: var(--degrade);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pular-conteudo {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: var(--raio-p);
+  background: var(--cor-destaque);
+  color: var(--cor-sobre-destaque);
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform var(--transicao);
+}
+
+.pular-conteudo:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

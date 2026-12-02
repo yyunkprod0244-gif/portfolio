@@ -1,0 +1,349 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: calc(var(--altura-header) + 2rem) 5rem;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+/* ---------- Texto ---------- */
+.disponivel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.9rem 0.4rem 0.75rem;
+  margin-bottom: 1.75rem;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 999px;
+  background: var(--cor-superficie);
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+  animation: entrar 700ms both;
+}
+
+.ponto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cor-sucesso);
+  box-shadow: 0 0 0 0 var(--cor-sucesso);
+  animation: pulsar 2.2s infinite;
+}
+
+.titulo {
+  font-size: clamp(2.6rem, 6.4vw, 4.75rem);
+  font-weight: 800;
+  line-height: 1.02;
+  animation: entrar 700ms 80ms both;
+}
+
+.cargo {
+  display: block;
+  padding-bottom: 0.1em; /* evita cortar descendentes com background-clip */
+}
+
+.resumo {
+  max-width: 34rem;
+  margin-top: 1.5rem;
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  color: var(--cor-texto-suave);
+  animation: entrar 700ms 160ms both;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+  animation: entrar 700ms 240ms both;
+}
+
+/* ---------- Cena 3D ---------- */
+.cena {
+  --rx: 0deg;
+  --ry: 0deg;
+  perspective: 1100px;
+  padding: 2rem;
+  animation: entrar 900ms 200ms both;
+}
+
+.objeto {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(8deg + var(--rx))) rotateY(calc(-14deg + var(--ry)));
+  transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.janela {
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: var(--raio-g);
+  background: color-mix(in srgb, var(--cor-superficie) 92%, transparent);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.janelaBarra {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.janelaBarra span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--cor-borda-forte);
+}
+
+.janelaBarra em {
+  margin-left: 0.6rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.75rem;
+  font-style: normal;
+  color: var(--cor-texto-suave);
+}
+
+.codigo {
+  padding: 1.25rem 1.4rem 1.6rem;
+  font-family: var(--fonte-mono);
+  font-size: clamp(0.72rem, 1.2vw, 0.88rem);
+  line-height: 1.75;
+  color: var(--cor-texto);
+  overflow-x: auto;
+}
+
+.k {
+  color: var(--cor-destaque);
+}
+
+.f {
+  color: var(--cor-destaque-2);
+}
+
+.t {
+  color: #f472b6;
+}
+
+.a {
+  color: var(--cor-texto-suave);
+}
+
+.s {
+  color: #fbbf24;
+}
+
+[data-tema='claro'] .s {
+  color: #b45309;
+}
+
+[data-tema='claro'] .t {
+  color: #be185d;
+}
+
+.n {
+  color: var(--cor-destaque-2);
+}
+
+.cartao {
+  position: absolute;
+  right: -1.5rem;
+  bottom: -2rem;
+  display: grid;
+  place-items: center;
+  width: 118px;
+  height: 118px;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 50%;
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra);
+  transform: translateZ(90px);
+}
+
+.cartao::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 4px solid var(--cor-sucesso);
+  border-radius: 50%;
+}
+
+.cartaoNumero {
+  font-family: var(--fonte-titulo);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--cor-sucesso);
+  margin-top: 1.4rem;
+}
+
+.cartaoRotulo {
+  margin-bottom: 1.6rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.62rem;
+  color: var(--cor-texto-suave);
+}
+
+.chip {
+  position: absolute;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 999px;
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra);
+  font-family: var(--fonte-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  animation: flutuar 6s ease-in-out infinite;
+}
+
+.chip1 {
+  top: -1.2rem;
+  left: 12%;
+  --z: 70px;
+  color: var(--cor-destaque);
+}
+
+.chip2 {
+  top: 28%;
+  right: -2rem;
+  --z: 120px;
+  animation-delay: -1.5s;
+}
+
+.chip3 {
+  bottom: 18%;
+  left: -2rem;
+  --z: 100px;
+  color: #f472b6;
+  animation-delay: -3s;
+}
+
+.chip4 {
+  bottom: -1.4rem;
+  left: 30%;
+  --z: 50px;
+  color: var(--cor-destaque-2);
+  animation-delay: -4.5s;
+}
+
+/* ---------- Indicador de rolagem ---------- */
+.rolar {
+  position: absolute;
+  bottom: 1.75rem;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--cor-texto-suave);
+  transform: translateX(-50%);
+}
+
+.rolarLinha {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(var(--cor-destaque), transparent);
+  animation: descer 2s ease-in-out infinite;
+  transform-origin: top;
+}
+
+/* ---------- Animações ---------- */
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes pulsar {
+  70% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@keyframes flutuar {
+  0%,
+  100% {
+    transform: translateZ(var(--z)) translateY(0);
+  }
+  50% {
+    transform: translateZ(var(--z)) translateY(-10px);
+  }
+}
+
+@keyframes descer {
+  0% {
+    transform: scaleY(0);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+  .grade {
+    grid-template-columns: 1fr;
+  }
+
+  .cena {
+    max-width: 520px;
+    width: 100%;
+    margin-inline: auto;
+    padding: 1.5rem 1.5rem 2.5rem;
+  }
+
+  .rolar {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .chip2 {
+    top: auto;
+    bottom: 34%;
+    right: -0.5rem;
+  }
+
+  .chip3 {
+    left: -0.5rem;
+  }
+
+  .cartao {
+    right: -0.5rem;
+    width: 96px;
+    height: 96px;
+  }
+
+  .cartaoNumero {
+    font-size: 1.6rem;
+    margin-top: 1.1rem;
+  }
+
+  .cartaoRotulo {
+    margin-bottom: 1.2rem;
+  }
+}

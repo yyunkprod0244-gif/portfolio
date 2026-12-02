@@ -1,0 +1,42 @@
+.toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  width: 68px;
+  height: 36px;
+  padding: 3px;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 999px;
+  background: var(--cor-superficie);
+}
+
+.icone {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  color: var(--cor-texto-suave);
+  transition: color var(--transicao);
+}
+
+.ativo {
+  color: var(--cor-sobre-destaque);
+}
+
+.bolinha {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 30px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--degrade);
+  transition: transform var(--transicao);
+}
+
+.bolinha[data-tema='claro'] {
+  transform: translateX(30px);
+}

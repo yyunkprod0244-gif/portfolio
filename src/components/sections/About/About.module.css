@@ -1,0 +1,143 @@
+.grade {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) 1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+/* ---------- Cartão de perfil ---------- */
+.cartao {
+  position: sticky;
+  top: calc(var(--altura-header) + 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.75rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-g);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra);
+}
+
+.nome {
+  font-size: 1.4rem;
+}
+
+.cargo {
+  margin-top: 0.2rem;
+  color: var(--cor-texto-suave);
+}
+
+.contatos {
+  display: grid;
+  gap: 0.7rem;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--cor-borda);
+  list-style: none;
+  font-size: 0.92rem;
+}
+
+.contatos li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+  color: var(--cor-texto-suave);
+}
+
+.contatos svg {
+  flex-shrink: 0;
+  color: var(--cor-destaque);
+}
+
+.contatos a {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color var(--transicao);
+}
+
+.contatos a:hover {
+  color: var(--cor-texto);
+}
+
+/* ---------- Texto ---------- */
+.texto {
+  display: grid;
+  gap: 1.25rem;
+  font-size: 1.075rem;
+  color: var(--cor-texto-suave);
+}
+
+.lead {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--cor-texto);
+}
+
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.numero {
+  padding: 1.25rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-m);
+  background: var(--cor-superficie);
+}
+
+.numero dd {
+  margin: 0;
+}
+
+.valor {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.rotulo {
+  margin-top: 0.45rem;
+  font-size: 0.88rem;
+  line-height: 1.3;
+}
+
+@media (max-width: 860px) {
+  .grade {
+    grid-template-columns: 1fr;
+  }
+
+  .cartao {
+    position: static;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
+
+  .contatos {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .cartao {
+    grid-template-columns: 1fr;
+  }
+
+  .numeros {
+    grid-template-columns: 1fr;
+  }
+
+  .numero {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+  }
+}

@@ -1,0 +1,27 @@
+.footer {
+  border-top: 1px solid var(--cor-borda);
+  padding-block: 2rem;
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+.conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+
+.stack {
+  font-family: var(--fonte-mono);
+  font-size: 0.78rem;
+}
+
+.topo {
+  transition: color var(--transicao);
+}
+
+.topo:hover {
+  color: var(--cor-destaque);
+}

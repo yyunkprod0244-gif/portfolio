@@ -1,0 +1,154 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: var(--altura-header);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color var(--transicao),
+    border-color var(--transicao),
+    backdrop-filter var(--transicao);
+}
+
+.solido {
+  background: color-mix(in srgb, var(--cor-fundo) 78%, transparent);
+  border-bottom-color: var(--cor-borda);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 100%;
+}
+
+/* ---------- Logo ---------- */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-weight: 600;
+}
+
+.logoMarca {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--degrade);
+  color: var(--cor-sobre-destaque);
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: 0.95rem;
+  transition: transform var(--transicao);
+}
+
+.logo:hover .logoMarca {
+  transform: rotate(-8deg) scale(1.05);
+}
+
+.logoNome {
+  font-family: var(--fonte-titulo);
+  font-size: 1.05rem;
+}
+
+/* ---------- Navegação ---------- */
+.lista {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  list-style: none;
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cor-superficie) 70%, transparent);
+}
+
+.link {
+  display: block;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--cor-texto-suave);
+  transition:
+    color var(--transicao),
+    background-color var(--transicao);
+}
+
+.link:hover {
+  color: var(--cor-texto);
+}
+
+.ativo {
+  background: var(--cor-superficie-2);
+  color: var(--cor-texto);
+  box-shadow: inset 0 0 0 1px var(--cor-borda-forte);
+}
+
+.acoes {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hamburguer {
+  display: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 12px;
+  background: var(--cor-superficie);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 860px) {
+  .hamburguer {
+    display: grid;
+  }
+
+  .nav {
+    position: fixed;
+    inset: var(--altura-header) 0 auto;
+    padding: 1rem 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--cor-borda);
+    background: var(--cor-fundo);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+      opacity var(--transicao),
+      transform var(--transicao),
+      visibility var(--transicao);
+  }
+
+  .navAberto {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .lista {
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .link {
+    padding: 0.85rem 1rem;
+    border-radius: var(--raio-m);
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .logoNome {
+    display: none;
+  }
+}

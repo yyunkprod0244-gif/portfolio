@@ -1,0 +1,56 @@
+.filtro {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scrollbar-width: none;
+}
+
+.filtro::-webkit-scrollbar {
+  display: none;
+}
+
+.opcao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
+  background: var(--cor-superficie);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--cor-texto-suave);
+  white-space: nowrap;
+  transition:
+    border-color var(--transicao),
+    color var(--transicao),
+    background-color var(--transicao);
+}
+
+.opcao:hover {
+  border-color: var(--cor-borda-forte);
+  color: var(--cor-texto);
+}
+
+.ativa {
+  border-color: var(--cor-destaque);
+  background: color-mix(in srgb, var(--cor-destaque) 14%, var(--cor-superficie));
+  color: var(--cor-texto);
+}
+
+.contagem {
+  min-width: 1.4rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: var(--cor-superficie-2);
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+.ativa .contagem {
+  background: var(--cor-destaque);
+  color: var(--cor-sobre-destaque);
+}
