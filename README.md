@@ -89,6 +89,7 @@ Todo o conteúdo vive em `src/data/` — para adicionar um projeto ou trocar um 
 
 | Projeto | Descrição | Tecnologias | Repositório |
 | --- | --- | --- | --- |
+| **Torre Atlas** *(em desenvolvimento)* | Empresa de criação de sites desenhada como uma torre 3D de 9 andares, tocada por agentes de IA, com assistente de voz, estúdio de vídeo e publicação nas redes. | Three.js, Node.js, JavaScript, Claude API, FFmpeg | [atlas-torre](https://github.com/yyunkprod0244-gif/atlas-torre) |
 | **Pauta** | Todo List com estado global via Context API, hook customizado e memoização para evitar re-renderizações. | React, Context API, Hooks, useMemo | [todo-react-avancado](https://github.com/yyunkprod0244-gif/todo-react-avancado) |
 | **Comanda** | Sistema de pedidos dividido em micro frontends (Container, Cardápio e Pedido) carregados em runtime e conversando por eventos globais. | Next.js, Webpack Module Federation | [comanda-micro-frontends](https://github.com/yyunkprod0244-gif/comanda-micro-frontends) |
 | **Cometa** | App de metas com pipeline de CI/CD que roda lint, testes e build a cada push e publica automaticamente. | Vite, React, GitHub Actions, GitHub Pages | [cometa-metas](https://github.com/yyunkprod0244-gif/cometa-metas) |
